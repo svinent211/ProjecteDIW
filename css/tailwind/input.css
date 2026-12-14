@@ -6,4 +6,29 @@
     --color-brand: #176B87;
     --color-white: #FFFFFF;  
     --color-tags: #F4BD5F;
+    --color--brand-20: rgba(23, 107, 135, 0.2);
+
+    /* Fonts */
+    --font-heading: 'Fjalla One', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
 }
+
+/* Classes dins @layer s'apliquen abans de tailwinds, tailwind ho sobreescriu */
+@layer components {
+    .card {
+        @apply flex items-center p-6 rounded-lg;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border: 1px solid var(--brand-20);
+    }
+    .alojamiento-details {
+        @apply flex-col items-center rounded-lg;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border: 1px solid var(--brand-20);
+    }
+    .alojamiento-body {
+        @apply p-6;
+    }
+}
+
+
+/* Classes fora de @layer s'apliquen després */

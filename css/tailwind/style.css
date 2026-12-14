@@ -1,9 +1,0 @@
-/* Classes dins @layer s'apliquen abans de tailwinds, tailwind ho sobreescriu */
-@layer components {
-    .card {
-        @apply 
-    }
-}
-
-
-/* Classes fora de @layer s'apliquen després */
