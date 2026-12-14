@@ -1,4 +1,5 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -8,6 +9,14 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --spacing: 0.25rem;
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
     --radius-lg: 0.5rem;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
@@ -184,11 +193,38 @@
       max-width: 96rem;
     }
   }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
   .flex {
     display: flex;
   }
+  .table {
+    display: table;
+  }
   .w-full {
     width: 100%;
+  }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+  .resize {
+    resize: both;
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
   }
   .justify-between {
     justify-content: space-between;
@@ -196,17 +232,70 @@
   .gap-1 {
     gap: var(--spacing);
   }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
   .text-text {
     color: var(--color-text);
   }
   .text-text-2 {
     color: var(--color-text-2);
   }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
   @media (width >= 64rem) {
     .lg\:w-\[70\%\] {
       width: 70%;
     }
   }
+}
+@font-face {
+  font-family: 'Fjalla One';
+  src: url('../../assets/fonts/FjallaOne-Regular.ttf');
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../../assets/fonts/DMSans-VariableFont_opsz\,wght.ttf');
 }
 @layer components {
   .card {
@@ -218,13 +307,271 @@
     border: 1px solid var(--brand-20);
   }
   .alojamiento-details {
+    display: flex;
+    width: 100%;
     flex-direction: column;
-    align-items: center;
+    justify-content: space-between;
     border-radius: var(--radius-lg);
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     border: 1px solid var(--brand-20);
   }
   .alojamiento-body {
     padding: calc(var(--spacing) * 6);
+  }
+  :root {
+    --text: #00100B;
+    --text-2: #64748B;
+    --background: #EDF2F4;
+    --brand: #176B87;
+    --white: #FFFFFF;
+    --tags: #F4BD5F;
+    --brand-20: rgba(23, 107, 135, 0.2);
+    --font-heading: 'Fjalla One', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 24px;
+  }
+  header {
+    padding: 0 20px;
+    background-color: var(--background);
+    border: 3px solid var(--text-2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-content {
+    margin: 0 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header a {
+    font-size: 24px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .header-content > a {
+    display: flex;
+    min-width: 0;
+  }
+  img[alt="logo"] {
+    height: 96px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  #header-nav-container {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  #header-menu {
+    width: 48px;
+    cursor: pointer;
+  }
+  #header-nav {
+    display: none;
+    flex-direction: column;
+    gap: 32px;
+  }
+  #header-nav.display {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 3px);
+    right: 24px;
+    padding: 24px;
+    background-color: var(--white);
+    border: 1px solid var(--brand-20);
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .account-info {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .header-links {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  footer {
+    background-color: var(--brand-20);
+    padding: 20px;
+  }
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+  .footer-bottom {
+    text-align: center;
+  }
+  footer a {
+    text-decoration: none;
+    color: var(--text);
+  }
+  main {
+    padding: 20px;
+  }
+  input, select, button, textarea {
+    font-family: var(--font-body);
+    font-size: 1rem;
+  }
+  input, select {
+    padding: 8px;
+  }
+  .unified-input-box * {
+    border: none;
+  }
+  .unified-input-box > * {
+    min-width: 0;
+  }
+  .unified-input-box, input, select {
+    background-color: var(--white);
+    border: 3px solid var(--text-2);
+    border-radius: 5px;
+    width: 100%;
+  }
+  input:focus, select:focus {
+    border: 3px solid var(--brand);
+  }
+  .unified-input-box {
+    display: flex;
+    flex-direction: row;
+  }
+  .btn {
+    background-color: var(--brand);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    padding: 8px 24px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 200px;
+    align-self: center;
+  }
+  .btn:hover {
+    cursor: pointer;
+    opacity: 90%;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+  .text-secondary {
+    color: var(--text-2);
+  }
+  .section-heading {
+    text-align: center;
+    padding: 16px;
+  }
+  .card {
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 1px solid var(--brand-20);
+  }
+  .display-none {
+    display: none;
+  }
+  i {
+    color: var(--text);
+  }
+  @media (max-width: 359px) {
+    main {
+      padding: 16px;
+    }
+    .card {
+      padding: 16px;
+    }
+  }
+  @media (min-width: 768px) {
+    #header-menu {
+      display: none;
+    }
+    #header-nav {
+      display: flex;
+      flex-direction: row-reverse;
+    }
+    #header-nav hr, .btn.btn-logout {
+      display: none;
+      align-self: baseline;
+    }
+    .header-links {
+      flex-direction: row;
+    }
+    .footer-content {
+      flex-direction: row;
+      align-items: center;
+    }
+    .footer-links a {
+      width: 30%;
+    }
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-border-style: solid;
+      --tw-outline-style: solid;
+    }
   }
 }
